@@ -1,0 +1,237 @@
+/* Authentication Styles for Navbar Profile */
+
+/* Profile Dropdown Container */
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+}
+
+.navbar.scrolled .profile-btn {
+    background: rgba(61, 84, 71, 0.1);
+}
+
+.profile-btn:hover {
+    background: rgba(61, 84, 71, 0.15);
+}
+
+.profile-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-dark-green), var(--color-sage-green));
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.profile-name {
+    font-size: 1.1rem;
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.navbar.scrolled .profile-name {
+    color: var(--color-dark-green);
+}
+
+.profile-arrow {
+    font-size: 0.7rem;
+    color: var(--color-white);
+    transition: transform 0.3s ease;
+}
+
+.navbar.scrolled .profile-arrow {
+    color: var(--color-dark-green);
+}
+
+.profile-dropdown .profile-menu.active ~ .profile-btn .profile-arrow {
+    transform: rotate(180deg);
+}
+
+/* Profile Dropdown Menu */
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 1rem);
+    right: 0;
+    background: var(--color-white);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    min-width: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.profile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--color-dark-green), var(--color-sage-green));
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-menu-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: 2px solid var(--color-white);
+}
+
+.profile-menu-info {
+    flex: 1;
+}
+
+.profile-menu-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.profile-menu-email {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.profile-menu-divider {
+    height: 1px;
+    background: var(--color-cream);
+    margin: 0.5rem 0;
+}
+
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-dark-green);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.profile-menu-item:hover {
+    background: var(--color-cream);
+    color: var(--color-dark-green);
+}
+
+.profile-menu-item span {
+    font-size: 1.2rem;
+}
+
+.profile-menu-item.logout-item {
+    color: #c94545;
+}
+
+.profile-menu-item.logout-item:hover {
+    background: #ffe5e5;
+}
+
+/* Login Button in Navbar */
+.login-btn-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled .login-btn-nav {
+    background: rgba(61, 84, 71, 0.1);
+}
+
+.login-btn-nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.navbar.scrolled .login-btn-nav:hover {
+    background: rgba(61, 84, 71, 0.2);
+}
+
+.login-btn-nav span {
+    font-size: 1.2rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .profile-btn {
+        padding: 0.3rem 0.8rem;
+    }
+    
+    .profile-name {
+        display: none;
+    }
+    
+    .profile-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+    
+    .profile-menu {
+        right: -50px;
+        min-width: 250px;
+    }
+    
+    .login-btn-nav {
+        padding: 0.3rem 1rem;
+    }
+}
+
+/* Animation for profile avatar */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.profile-avatar {
+    animation: pulse 2s infinite;
+}
+
+.profile-btn:hover .profile-avatar {
+    animation: none;
+    transform: scale(1.1);
+}

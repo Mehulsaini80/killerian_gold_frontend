@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILLERIAN GOLD - Where Scent Meets Emotion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Cormorant:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="css/auth.css"> 
+
+
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#products" class="nav-link">Products</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact Us</a></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link cart-icon" id="cart-toggle">
+                        🛒 <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">THE ART OF
+PERFUME</p>
+            <div class="hero-title-wrapper">
+                <svg class="circle-decoration" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Curved flowing line -->
+                    <path d="M 120 250 Q 280 150, 450 250 T 780 250" 
+                          stroke="white" 
+                          stroke-width="2.5" 
+                          fill="none" 
+                          opacity="0.9"/>
+                    
+                    <!-- Sparkle 1 (bottom left) -->
+                    <g transform="translate(120, 380)">
+                        <path d="M0,-18 L3,-3 L18,0 L3,3 L0,18 L-3,3 L-18,0 L-3,-3 Z" 
+                              fill="white" 
+                              opacity="0.95">
+                            <animateTransform attributeName="transform"
+                                            type="rotate"
+                                            from="0 0 0"
+                                            to="360 0 0"
+                                            dur="6s"
+                                            repeatCount="indefinite"/>
+                        </path>
+                    </g>
+                    
+                    <!-- Sparkle 2 (top right) -->
+                    <g transform="translate(780, 120)">
+                        <path d="M0,-22 L4,-4 L22,0 L4,4 L0,22 L-4,4 L-22,0 L-4,-4 Z" 
+                              fill="white" 
+                              opacity="0.95">
+                            <animateTransform attributeName="transform"
+                                            type="rotate"
+                                            from="0 0 0"
+                                            to="360 0 0"
+                                            dur="6s"
+                                            repeatCount="indefinite"/>
+                        </path>
+                    </g>
+                </svg>
+                
+                <h1 class="hero-title">
+                    KILLERIAN<br>
+                    GOLD 
+                </h1>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+                <button class="btn btn-secondary">www.killeriangold.com</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2 class="section-title">WHY OUR PERFUMES <br>STAND OUT?</h2>
+                <div class="about-description">
+                    <p>We blend notes that the brain instantly finds comforting, but twist them with rare accords that feel new.Result?
+                    A fragrance every nose recognizes… but nobody has smelled before.</p>
+
+                    <h3 class="big-h3">Our perfumes stand out because they're designed to do more than smell good —
+                    they trigger memories, turn heads, and make people want to be near you.
+                    That's why everyone loves them… and why once you try it, nothing else feels enough</h3>   
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="image-card">
+                    <div class="perfume-image-top">
+                        <img src="images/killerian_gold.png" alt="Perfume Bottle" class="card-perfume-img">
+                    </div>
+                    <div class="image-content">
+                        <h3>Perfume is a blend of essential oils, aroma compounds</h3>
+                        <p>Each fragrance tells a story, carefully composed with top, heart, and base notes that unfold over time, creating a unique sensory journey that reflects individual personality and style.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="products-container">
+            <h2 class="section-title">Iconics</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Experience Section -->
+    <section class="experience">
+        <div class="experience-content">
+            <p class="experience-subtitle">A SCENT THAT DEFINES YOU</p>
+            <h2 class="experience-title">
+                PERFUME IS AN<br>
+                EXPERIENCE
+            </h2>
+            <div class="sparkle-decoration">
+                <svg class="sparkle sparkle-1" viewBox="0 0 50 50">
+                    <path d="M25 0 L27 23 L50 25 L27 27 L25 50 L23 27 L0 25 L23 23 Z" fill="currentColor"/>
+                </svg>
+                <svg class="sparkle sparkle-2" viewBox="0 0 50 50">
+                    <path d="M25 0 L27 23 L50 25 L27 27 L25 50 L23 27 L0 25 L23 23 Z" fill="currentColor"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 The Art of Perfume. All rights reserved.</p>
+            <p>www.reallygreatsite.com</p>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Product details will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script> 
+
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - KILLERIAN GOLD</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Cormorant:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/user_details.css"> 
+
+    
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="back-btn">← Back to Shop</a>
+            <h1 class="nav-title">KILLERIAN GOLD</h1>
+            <div></div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+        <div class="checkout-container">
+            <!-- Left Side - Form Section -->
+            <div class="form-section">
+                <h2 class="section-title">Checkout</h2>
+                
+                <div id="success-message" class="success-message">
+                    ✓ Your details have been saved successfully!
+                </div>
+
+                <form id="checkout-form">
+                    <!-- Contact Section -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Contact</h3>
+                        <div class="form-group">
+                            <input type="text" class="form-input" id="email" name="email" placeholder="Email or mobile phone number" required>
+                            <span class="error-message">Please enter a valid email or phone number</span>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Section -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Delivery</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Country/Region</label>
+                            <select class="form-select" id="country" name="country" required>
+                                <option value="India">India</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" class="form-input" id="firstName" name="firstName" placeholder="First name" required>
+                                <span class="error-message">Required</span>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-input" id="lastName" name="lastName" placeholder="Last name" required>
+                                <span class="error-message">Required</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" class="form-input address-input" id="address" name="address" placeholder="Address" required>
+                            <button type="button" class="address-search-btn">🔍</button>
+                            <span class="error-message">Please enter your address</span>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" class="form-input" id="apartment" name="apartment" placeholder="Apartment, suite, etc. (optional)">
+                        </div>
+
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <input type="text" class="form-input" id="city" name="city" placeholder="City" required>
+                                <span class="error-message">Required</span>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-select" id="state" name="state" required>
+                                    <option value="">State</option>
+                                    <option value="RJ">Rajasthan</option>
+                                    <option value="DL">Delhi</option>
+                                    <option value="MH">Maharashtra</option>
+                                    <option value="KA">Karnataka</option>
+                                    <option value="TN">Tamil Nadu</option>
+                                    <option value="UP">Uttar Pradesh</option>
+                                    <option value="GJ">Gujarat</option>
+                                    <option value="WB">West Bengal</option>
+                                </select>
+                                <span class="error-message">Required</span>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-input" id="pincode" name="pincode" placeholder="PIN code" maxlength="6" required>
+                                <span class="error-message">Required</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="tel" class="form-input" id="phone" name="phone" placeholder="Phone" required>
+                            <span class="info-icon" title="In case we need to contact you about your order">ℹ️</span>
+                            <span class="error-message">Please enter a valid phone number</span>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="saveInfo" name="saveInfo">
+                            <label for="saveInfo">Save this information for next time</label>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Method Section -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Shipping method</h3>
+                        <div class="shipping-option selected">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="standard" name="shipping" value="standard" checked>
+                                <label for="standard">
+                                    <span class="shipping-name">Standard</span>
+                                    <span class="shipping-price">FREE</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="shipping-option">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="express" name="shipping" value="express">
+                                <label for="express">
+                                    <span class="shipping-name">Express Delivery</span>
+                                    <span class="shipping-price">₹50.00</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Section -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Payment</h3>
+                        <p class="payment-subtitle">All transactions are secure and encrypted.</p>
+                        
+                        <!-- Online Payment Option (Razorpay) -->
+                        <div class="payment-option selected" id="online-payment-option">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="online" name="payment" value="online" checked>
+                                <label for="online">
+                                    <span>Credit/Debit Card, UPI, Net Banking</span>
+                                    <div class="payment-icons">
+                                        <span class="payment-icon">💳</span>
+                                        <span class="payment-icon">📱</span>
+                                        <span class="payment-icon">🏦</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="payment-details" style="display: block;">
+                                <p class="payment-info">✓ Pay securely with Razorpay - All payment methods supported</p>
+                            </div>
+                        </div>
+                        
+                        <!-- COD Option -->
+                        <div class="payment-option" id="cod-payment-option">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="cod" name="payment" value="cod">
+                                <label for="cod">Cash on Delivery (COD)</label>
+                            </div>
+                            <div class="payment-details">
+                                <p class="payment-info">💵 Pay with cash when your order is delivered</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <!-- Billing Address Section -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Billing address</h3>
+                        <div class="billing-option selected">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="sameAsShipping" name="billing" value="same" checked>
+                                <label for="sameAsShipping">Same as shipping address</label>
+                            </div>
+                        </div>
+                        <div class="billing-option">
+                            <div class="radio-wrapper">
+                                <input type="radio" id="differentBilling" name="billing" value="different">
+                                <label for="differentBilling">Use a different billing address</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        Complete order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Side - Order Summary -->
+            <div class="summary-section">
+                <div class="summary-card">
+                    <div id="cart-items-summary" class="cart-items-list">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+
+                    <!-- Discount Code Section -->
+                    <div class="discount-section">
+                        <input type="text" class="discount-input" id="discount-code" placeholder="Discount code">
+                        <button type="button" class="discount-btn" id="apply-discount">Apply</button>
+                    </div>
+                    
+                    <div class="discount-message" id="discount-message"></div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value" id="subtotal">₹0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Shipping</span>
+                    <span class="summary-value" id="shipping-display">FREE</span>
+                </div>
+
+                <div class="summary-row discount-row" id="discount-row" style="display: none;">
+                    <span class="summary-label">Discount</span>
+                    <span class="summary-value discount-value" id="discount-amount">-₹0</span>
+                </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row total">
+                        <span class="summary-label">Total</span>
+                        <div class="total-amount">
+                            <span class="total-currency">INR</span>
+                            <span class="summary-value" id="total">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <script src="js/auth.js"></script>
+    <script src="js/user_details.js"></script>
+
+
+   
+</body>
+</html>
